@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Website</title>
+  <style>
+    [data-tab-content] { display: none; }
+    [data-tab-content].active { display: block; }
+    li { cursor: pointer; }
+ 
+ .tabs {
+    display: flex;
+    justify-content: space-around;
+    list-style-type:none;
+    margin: 0;
+    padding: 0;
+    border-bottom: 1px solid black;
+}
+body {
+    padding 0;
+    margin: 0;
+    background-color: blanchedalmond;
+}
+ 
+ .cute-sister { width: 200px;
+  height: auto;
+}
+
+ </style>
+</head>
+<body>
+
+<ul class="tabs">
+  <li data-tab-target="#home" class=" active tab">Home</li>
+    <li data-tab-target="#about"class="tab">About Me!</li>
+  <li data-tab-target="#music" class="tab">Music I Like lol</li>
+  <li data-tab-target="#other" class="tab">Other Interests</li>
+</ul>
+
+
+<div id="home" data-tab-content class="active">
+  <h1 style="text-align: center;">Home</h1>
+  <p style="text-align: center;">Opening Info</p>
+</div>
+
+<div id="about" data-tab-content>
+  <h1 style="text-align: center;">About Me!</h1>
+  <p style="text-align: center;">Everything about me as I document me slowly losing my mind making this thing</p>
+</div>
+
+<div id="music" data-tab-content>
+  <h1 style="text-align: center;
+    font-size:40px;">Music I Like lol</h1>
+  <p style="text-align: center;">I like Musical Theater and two or three other bands.</p>
+</div>
+
+<div id="other" data-tab-content>
+  <h1 style="text-align: center;">Other Interests</h1>
+  <p style="text-align: center;">Most likely theater related but I also have friends so I could yap about that.</p>
+<img src="https://drive.google.com/file/d/1Cs-LJGvU1Kz50YaTto62cyaAkq_Yaf7A/view?usp=sharing" class="cute-sister">
+</div>
+
+<script>
+  const tabs = document.querySelectorAll("[data-tab-target]");
+  const tabContents = document.querySelectorAll("[data-tab-content]");
+
+  tabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+      const target = document.querySelector(tab.dataset.tabTarget);
+
+      tabContents.forEach(content => {
+        content.classList.remove("active");
+      });
+
+      target.classList.add("active");
+    });
+  });
+</script>
+
+</body>
+</html>
